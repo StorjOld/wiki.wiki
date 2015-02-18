@@ -18,7 +18,7 @@ RoundTrip, a test client that can submit and retrieve files from Storj DriveShar
 
 ### MetaDisk 
 
-MetaDisk's latest proof-of-concept is running on [node2.metadisk.org](https://node2.metadisk.org). Presently, it takes uploaded files, encrypts them convergently and stores the encrypted file on three free file hosts. File metadata is subsequently committed to the Florincoin blockchain.
+MetaDisk's latest proof-of-concept is running on [node2.metadisk.org](http://node2.metadisk.org). Presently, it takes uploaded files, encrypts them convergently and stores the encrypted file on three free file hosts. File metadata is subsequently committed to the Florincoin blockchain.
 
 This proof-of-concept will be substantially reworked in the near future to integrate with the Storj farming network.
 
