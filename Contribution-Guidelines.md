@@ -31,6 +31,12 @@ C/C++ code should follow Mozilla's [guidelines](https://developer.mozilla.org/en
 
 You should be extremely familiar with dependency isolation using [virtual environments](http://docs.python-guide.org/en/latest/dev/virtualenvs/). This is important for being able to test your code properly.
 
+## Comments and Docstrings
+
+All code must be thoroughly commented. You should include the `MIT License` at the beginning of your file (with your name, Storj and the current year). Please use [Sphinx-style docstrings](http://thomas-cokelaer.info/tutorials/sphinx/docstring_python.html) for your classes and methods. At a very minimum, in addition to a basic description of your class or method, you should describe each parameter and parameter type. Where possible, you should also describe what is returned from a method and the type of data returned.
+
+An example with the desired commenting style is available [here](https://github.com/Storj/file-encryptor/blob/master/file_encryptor/convergence.py).
+
 ## Testing
 
 Everything must be tested. We strive for 100% code coverage wherever possible (and sane). Write unit tests and integration tests and test edge cases and various permutations to ensure your code is robust.
