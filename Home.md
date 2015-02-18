@@ -30,6 +30,6 @@ To get a high-level view of what Storj is all about, please review the [current 
 
 ## Contributing
 
-To learn more about contributing to the Storj project, please review the [Contribution Guidlines](https://github.com/Storj/wiki/wiki/Contribution-Guidelines).
+To learn more about contributing to the Storj project, please review the [Contribution Guidelines](https://github.com/Storj/wiki/wiki/Contribution-Guidelines).
 
  
