@@ -47,7 +47,7 @@ It is possible that new farmers and new uploaders could end up pairing with each
 
 ## Contract Negotiation - "Haggling"
 
-Once an uploader has a sufficient trust matrix, he can broadcast his contract request in a standardized format containing:
+Once an uploader has a sufficient trust matrix, he can broadcast his contract request in a standardized format containing some or all of the following:
 
 * The size of the shard to be stored (a standardized size).
 * The reward for first heartbeat (covering transfer of the shard)
@@ -57,8 +57,13 @@ Once an uploader has a sufficient trust matrix, he can broadcast his contract re
 * The heartbeat rate.
 * The amount of data checked per heartbeat.
 * The algorithm used to verify the file type (e.g. Swizzle, Merkle, etc.).
+* Contract term/length.
+* Variability type: if contract is "fixed", the values remain the same if the contract is renewed. If the contract is "variable", terms may be renegotiated prior to renewal. (Much of this could eventually be handled by a smart contract system, such as Ethereum).
+* Contract version (new contract types could be created over time, however by including a version a node could determine if it is able to support a given type of contract).
 
-Each contract (of a particular version type) would be hard-limited to a set value (e.g. 24 hours). Contracts would be encoded in an efficient binary format (e.g. SMILE) and transferred over the TeleHash (or other) decentralized communication framework.
+Contracts would be encoded in an efficient binary format (e.g. SMILE) and transferred over the TeleHash (or other) decentralized communication framework.
+
+In addition, a farmer may also broadcast his availability and indicate the types of contract (and range of parameters he is willing to accept). A contract could be agreed upon when parties find partners that meet their respective criteria.
 
 Once a contract is agreed upon by the uploader and a farmer, a micropayment channel between the two parties. The micropayment structure would be a structured similar to a dumbbell:
 
@@ -73,6 +78,21 @@ Once the contract term completes, if the uploader does not wish to retrieve the 
 Alternatively, if one party wishes to leave the contract earlier, they could publish the heartbeat proof to the network (so other nodes may see it) and then publish the signed transaction with the SJCX amount that is less-than-agreed upon.
 
 *The dumbbell payment system will allow for interesting emergent behavior in the network. For some farmers, bandwidth will be expensive, so they can compete by accepting lower intermediate heartbeat payments to compensate for higher "bell" payments for shard uploading and downloading. Low-bandwidth farmers may become more suited for archiving less mutable shards and high-bandwidth farmers may be more competitive at hosting highly-mutable shards (or content for a CDN). High-bandwidth farmers could accept smaller "bell" payments and higher and/or more frequent heartbeat payments.*
+
+### Contract Matching and Market Dynamics
+
+Contract dynamics can follow similar principles seen in other exchanges. Entities can place "limit orders" or "market orders" setting the price or terms of a possible contract. If an entity finds that there are better terms, he would immediately match with the other node and begin a contract. If there isn't a match, the order would sit until someone else places a matching order.
+
+It is likely that farmers will want to mostly be placing market orders until their space is filled, otherwise they may sit idle with underutilized drive space.
+
+Different modules could be used to compare contracts, but the following basic formula could be used:
+
+   (value of data - cost of storage) - (expected retrievals * retrieval cost) - insertion cost - (loss for slow retrieval * time to retrieve)
+
+During initialization of the uploader's software, this formula could be generated and modified automatically (or manually, depending on the uploader's preference). There could also be standardized base profiles such as "personal," "business," "backup," "large data," etc. Over time, these profiles would be adjusted and optimized depending on usage. Short-term contracts would allow these profiles to update more rapidly.
+
+An uploader could swap in different modules to enable more advanced optimization as well (e.g. using neural networks or other adaptive algorithms).
+
 
 ### Disputes - "Tell the News"
 
