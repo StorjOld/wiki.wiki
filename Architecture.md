@@ -28,6 +28,10 @@ Alternatively, if challenge and verification transactions are broadcast (see nex
 
 Once a node is sufficiently satisfied that he has an accurate trust matrix of the network (built through direct and indirect observations), he can begin to interact through farming contracts.
 
+However, if you are a "newbie" to the network, you'll also want to ensure your reputation is high enough so other farmers will be willing to interact with you. This could be possible by enabling a manual trust boost by friendly nodes (e.g. `node trust [your_node_id] +10` in an appropriate CLI). This would be akin to "letters of recommendation" for a potential student or employee.
+
+It is possible that new farmers and new uploaders could end up pairing with each other in the beginning until their reputation values are high enough to engage more frequently with the network at large. Because of this, you may wish to maintain a local copy of your files until you are able to interact with sufficiently trusted nodes.
+
 ## Contract Negotiation - "Haggling"
 
 
