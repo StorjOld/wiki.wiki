@@ -8,6 +8,19 @@ This architecture document is intended to complement the Storj whitepaper; it is
 
 Before a user uploads his file to the Storj network, he must shard his file and uniquely encrypt each shard. Each shard would have erasure coding applied and could be reordered before being redundantly shared with other nodes. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard.
 
+## Chunk Size - "The Right Shoe for the Right Foot"
+
+To minimize overhead on the network, chunks should be dynamically sized depending on their anticipated utilization and mutability. Files which are less likely to be modified (e.g. archival files) can be collected into larger shards, while more frequently accessed files can be collected and/or broken down into smaller shards.
+
+Intelligent chunking could be achieved by various drop-in modules in the uploader software. Different options (which may be combined) could include:
+
+* Examining the "created" and "last accessed" statistics on given files and using this to determine likelihood of mutability.
+* Grouping files by file type: document files may be more likely to change than PDFs, for example.
+* Specifying a simple minimum shard size (e.g. 100 MB) and grouping files together if they are smaller than that shard size.
+* Train an intelligent classifier to learn how you organize your files and predict the optimal shard size and organization. See [this](http://clgiles.ist.psu.edu/papers/AAAI-97.intelligent.file.organization.pdf) and [this](http://www.allhands.org.uk/2007/proceedings/papers/810.pdf).
+
+Once the sharding process is complete, you will have a collection of shards ready to upload with anticipated lifetimes for each (i.e. before you would need to modify the shard contents).
+
 ## Farmer Selection
 
 Using TeleHash (or even ZeroMQ), you would broadcast a storage request to the Storj network depending on your storage needs. The simplest contract would include a desired price point for a given amount of storage. A farmer willing to meet this price point could respond affirmatively through the same decentralized messaging network.
