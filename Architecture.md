@@ -21,6 +21,10 @@ Intelligent chunking could be achieved by various drop-in modules in the uploade
 
 Once the sharding process is complete, you will have a collection of shards ready to upload with anticipated lifetimes for each (i.e. before you would need to modify the shard contents).
 
+## Data Transfer
+
+Instead of using BitTorrent or `libtorrent`, Storj will use the Swift transfer protocol `libswift` (libswift.org). LibSwift is newer than BitTorrent, but has several advantages including not requiring any metadata (e.g. no torrent files), LEDBAT, etc. Most importantly, it works at the protocol level so is ultimately much simpler than BitTorrent.
+
 ## Farmer Selection
 
 Using TeleHash (or even ZeroMQ), you would broadcast a storage request to the Storj network depending on your storage needs. The simplest contract would include a desired price point for a given amount of storage. A farmer willing to meet this price point could respond affirmatively through the same decentralized messaging network.
@@ -92,6 +96,20 @@ Different modules could be used to compare contracts, but the following basic fo
 During initialization of the uploader's software, this formula could be generated and modified automatically (or manually, depending on the uploader's preference). There could also be standardized base profiles such as "personal," "business," "backup," "large data," etc. Over time, these profiles would be adjusted and optimized depending on usage. Short-term contracts would allow these profiles to update more rapidly.
 
 An uploader could swap in different modules to enable more advanced optimization as well (e.g. using neural networks or other adaptive algorithms).
+
+### "Fail-over" Contracts
+
+[TODO]
+
+While a contract is engaged, an uploader may continuously scan the network for additional suitable farmers on a regular basis so that, should a contract fail (or farmer disappear), content can be transferred more quickly from available sources (either the uploader or another farmer, depending on the shard).
+
+There could even be short-term, renewable "fail-over" contracts where a farmer agrees to hold a given amount of space open during the term of the contract (enough to hold the shard). These could be negotiated under separate terms and would be useful specifically in cases where it is extremely important to minimize any delays in re-achieving the desired shard redundancy.
+
+Such contracts would likely be very short-term (e.g. 1 hour) as it would almost always be more profitable for a farmer to host actual data (unless the incentive is high enough).
+
+### Geographic Distribution
+
+[TODO]
 
 ### Disputes - "Tell the News"
 
