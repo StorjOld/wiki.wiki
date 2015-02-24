@@ -1,6 +1,8 @@
 # Storj Platform Architecture
 
-*Note: This is an early, incomplete draft document that is actively being revised. This architecture document is intended to complement the Storj whitepaper; it is assumed the reader is already familiar with the concepts presented in the paper.*
+*Note: This is an early, incomplete draft document that is actively being revised. Sections may be added, moved and removed frequently.
+
+This architecture document is intended to complement the Storj whitepaper; it is assumed the reader is already familiar with the concepts presented in the paper.*
 
 ## Challenges and Verification
 
@@ -23,15 +25,32 @@ Verifier nodes are rewarded by the uploader only if the challenges they submit a
 In a blockchain-based system, a verification transaction could be performed as follows:
 
 An uploader sends coins to a transaction that has two possible outputs:
-* **The verifier's address**
+* The verifier's address
 * The block miner's address
 
-I
+The coins will go to the verifier's address provided that the verifier submits a secret key `k` (the seed for the challenge pair the verifier is holding) after given time `t`. If `k` is submitted before time `t`, then the coins are released to the block miner's address.
 
+*Note: An uploader refund option is also needed here.*
+
+#### Proof Transaction
+
+A similar system would be in place to allow farmer's to get compensated each time they pass a challenge.
+
+An uploader sends coins to a transaction that has two possible outputs:
+* A given farmer's address
+* The uploader's own address
+
+The coins will go to the farmer's address provided that the farmer submits a value `p` such that the SHA256 hash of `p` matches a hashed challenge response value. If the proof is not submitted within a certain number of seconds after time `t`, the coins would be sent to the uploader's address (in effect, providing a refund).
+
+To help prevent collusion between farmers and verifier nodes, challenges could be disbursed to a large percentage of nodes. Collusion would be highlighted by certain farmers meeting challenges distributed by certain verification nodes, but not by most verification nodes. An uploader (and any nodes watching these transactions) could then lower their trust values through a PageRank-like reputation system.
 
 ## Reputation System
 
 Reputation is a key aspect of the Storj platform. In the most abstract form, a trust system takes events--observed or reported--and converts them into probabilities for future events. For instance, you could take a list of observed heartbeats and file retrievals from a farmer and use Bayesian inference to predict the probability of whether a file will be retrievable from a given farmer.
+
+### Signed Broadcasts
+
+Nodes wishing to build their trust graphs may watch other nodes and participate in "observer" groups. Such observers would watch for cryptographically signed broadcasts from an uploader indicating the offloading of challenge sets and their corresponding timings. These observer nodes could then watch the verifier node to ensure that the challenges are broadcast at the appropriate time. If they are not, each observer node could lower their trust level for the given node. In a PageRank-like reputation system, this would enable a poor reputation to be relayed to the rest of the network faster, especially if the observer nodes themselves have good reputations.
 
 ### Data Proxying
 
