@@ -34,9 +34,23 @@ It is possible that new farmers and new uploaders could end up pairing with each
 
 ## Contract Negotiation - "Haggling"
 
+Once an uploader has a sufficient trust matrix, he can broadcast his contract request in a standardized format containing:
+
+* The number of shards to be stored (by various farmers, assuming shards are a standardized file size, e.g. 32 MB).
+* The reward per successful heartbeat (e.g. 1 SJCX/heartbeat).
+
+Each contract (of a particular version type) would be hard-limited to a set value (e.g. 24 hours).
+
+Once a contract is agreed upon by the uploader and a farmer, a micropayment channel between the two parties. The micropayment structure would be a structured similar to a dumbbell:
+
+(1) The initial "down payment" of SJCX would be large enough to cover the cost of transferring the shard from the uploader to the farmer.
+(2) Subsequent microchannel "payments" would be made after the farmer verifiably passes each heartbeat.
+(3) The final "end payment" would be paid if the uploader decides to retrieve his shard from the farmer.
+
+Payments (1) and (3) would be larger than the heartbeat payments, hence the dumbbell metaphor.
 
 
-## Challenges and Verification
+## Challenges and Verification (Alternative System)
 
 As discussed in the Storj whitepaper, challenges are used to verify that a farmer is still holding a given file shard. The Storj `downstream` stack currently uses Merkle or Swizzle routines to generate these challenges, but other systems agreeable to the uploader and farmer may also be swapped in.
 
