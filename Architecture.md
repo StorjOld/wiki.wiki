@@ -16,6 +16,18 @@ Using TeleHash (or even ZeroMQ), you would broadcast a storage request to the St
 
 Before engaging a contract with a specified farmer, an uploader can query the network to request each node's trust score of the farmer in question. In a PageRank reputation system, the trust score could come from direct interactions with the farmer in question, or through trust scores/trust graphs retrieved from other trusted nodes. The uploader can continue to query the network until he is satisfied that his trust score is representative of the farmer's integrity.
 
+Essentially, the 'bootstrap process' of an uploader (or any node for that matter) interacting with the network is to generate a PageRank reputation graph of the network (from one's self and peer nodes). Each nodes reputation rankings would, in turn, be weighted by their own reputation rankings from other nodes on the network.
+
+Each node's reputation rankings would be cryptographically signed. Cryptographic signing would allow an entity to change IP addresses and broadcast their new association without losing their established trust. 
+
+This bootstrapping process allows you to both generate a list of nodes you may interact with and also determine their relative reputations.
+
+As an uploader (or node) continues to interact with other nodes on the network through farming contracts, he can continuously update his local reputation matrix. By automatically engaging in "observer groups" (see Reputation section), he can continue to adapt and fine-tune his trust matrix in near real-time. Trust rankings based on the uploader's own interactions would almost certainly be weighted higher than "second-hand" trust scores and could even be kept in a separate trust matrix.
+
+Alternatively, if challenge and verification transactions are broadcast (see next section), a trust matrix could be built by scanning and analyzing a blockchain.
+
+Once a node is sufficiently satisfied that he has an accurate trust matrix of the network (built through direct and indirect observations), he can begin to interact through farming contracts.
+
 ## Challenges and Verification
 
 As discussed in the Storj whitepaper, challenges are used to verify that a farmer is still holding a given file shard. The Storj `downstream` stack currently uses Merkle or Swizzle routines to generate these challenges, but other systems agreeable to the uploader and farmer may also be swapped in.
