@@ -162,6 +162,8 @@ As discussed in the Storj whitepaper, challenges are used to verify that a farme
 
 Before a user uploads an encrypted shard to a farmer, he can encode the shard and generate a series of challenge sets to be used for verification. These challenge sets include both a "challenge" and an "answer."
 
+A challenge meta-scheme such as [HAIL](http://eprint.iacr.org/2008/489.pdf) (developed by RSA) may also prove to be quite useful and can encompass many of the challenge and verification schemes we wish to use.
+
 ### Verification and Shard Offloading
 
 While an uploader may issue challenges to farmers holding his shards, this may not always be practical if the uploader's computer goes offline, or he does not wish to set up an external server to manage challenges for him.
