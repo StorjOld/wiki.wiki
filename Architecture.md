@@ -41,7 +41,7 @@ Once an uploader has a sufficient trust matrix, he can broadcast his contract re
 * The reward for intermediate heartbeats (for verifying the farmer still has the shard, e.g. 1 SJCX/heartbeat).
 * The reward for file retrieval (if the uploader wishes to retrieve the shard from the farmer).
 
-Each contract (of a particular version type) would be hard-limited to a set value (e.g. 24 hours).
+Each contract (of a particular version type) would be hard-limited to a set value (e.g. 24 hours). Contracts would be encoded in an efficient binary format (e.g. SMILE) and transferred over the TeleHash (or other) decentralized communication framework.
 
 Once a contract is agreed upon by the uploader and a farmer, a micropayment channel between the two parties. The micropayment structure would be a structured similar to a dumbbell:
 
@@ -58,6 +58,8 @@ Alternatively, if one party wishes to leave the contract earlier, they could pub
 ### Disputes - "Tell the News"
 
 If, during the course of a contract, one party engages in malicious behavior (effectively breaking the contract), both parties could broadcast the transaction history to the network so other nodes could update their trust values accordingly.
+
+To help maintain fair contracts, it is beneficial to have a decent number of "observer nodes" that each party (uploader and farmer) syndicates their interactions to. This "jury of your peers" could help identify cheating and minimize the power imbalance that could occur if a highly trusted node interacts malicious with a less trusted or "green"/new node.
 
 ## Payment -- "Time to Pay Up"
 
@@ -122,6 +124,8 @@ Reputation is a key aspect of the Storj platform. In the most abstract form, a t
 ### Signed Broadcasts
 
 Nodes wishing to build their trust graphs may watch other nodes and participate in "observer" groups. Such observers would watch for cryptographically signed broadcasts from an uploader indicating the offloading of challenge sets and their corresponding timings. These observer nodes could then watch the verifier node to ensure that the challenges are broadcast at the appropriate time. If they are not, each observer node could lower their trust level for the given node. In a PageRank-like reputation system, this would enable a poor reputation to be relayed to the rest of the network faster, especially if the observer nodes themselves have good reputations.
+
+By taking part in many "observer groups" to the satisfaction of involved parties (e.g. a farmer and uploader), an observer's own reputation could increase. Thus, observing could be a "cheap" way to build reputation initially (and even on an ongoing basis) without needing to risk as many contracts or interactions with less trusted nodes.
 
 ### Data Proxying
 
