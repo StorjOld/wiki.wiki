@@ -1,6 +1,6 @@
 # Storj Platform Architecture
 
-*Note: This is an early, incomplete draft document that is actively being revised. Sections may be added, moved and removed frequently.
+*Note: This is an early, incomplete draft document that is actively being revised. Sections may be added, moved and removed frequently.*
 
 This architecture document is intended to complement the Storj whitepaper; it is assumed the reader is already familiar with the concepts presented in the paper.*
 
