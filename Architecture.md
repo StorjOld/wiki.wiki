@@ -4,6 +4,13 @@
 
 This architecture document is intended to complement the Storj whitepaper; it is assumed the reader is already familiar with the concepts presented in the paper.*
 
+## Chunking and Encryption
+
+Before a user uploads his file to the Storj network, he must shard his file and uniquely encrypt each shard.
+
+## Farmer Selection
+
+
 ## Challenges and Verification
 
 As discussed in the Storj whitepaper, challenges are used to verify that a farmer is still holding a given file shard. The Storj `downstream` stack currently uses Merkle or Swizzle routines to generate these challenges, but other systems agreeable to the uploader and farmer may also be swapped in.
