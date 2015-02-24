@@ -40,6 +40,9 @@ Once an uploader has a sufficient trust matrix, he can broadcast his contract re
 * The reward for first heartbeat (covering transfer of the shard)
 * The reward for intermediate heartbeats (for verifying the farmer still has the shard, e.g. 1 SJCX/heartbeat).
 * The reward for file retrieval (if the uploader wishes to retrieve the shard from the farmer).
+* The number of heartbeats.
+* The heartbeat rate.
+* The amount of data checked per heartbeat.
 
 Each contract (of a particular version type) would be hard-limited to a set value (e.g. 24 hours). Contracts would be encoded in an efficient binary format (e.g. SMILE) and transferred over the TeleHash (or other) decentralized communication framework.
 
