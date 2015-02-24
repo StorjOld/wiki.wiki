@@ -8,7 +8,7 @@ This architecture document is intended to complement the Storj whitepaper; it is
 
 Before a user uploads his file to the Storj network, he must shard his file and uniquely encrypt each shard. Each shard would have erasure coding applied and could be reordered before being redundantly shared with other nodes. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard.
 
-## Chunk Size - "The Right Shoe for the Right Foot"
+## Shard Size - "The Right Shoe for the Right Foot"
 
 To minimize overhead on the network, chunks should be dynamically sized depending on their anticipated utilization and mutability. Files which are less likely to be modified (e.g. archival files) can be collected into larger shards, while more frequently accessed files can be collected and/or broken down into smaller shards.
 
@@ -52,10 +52,11 @@ Once an uploader has a sufficient trust matrix, he can broadcast his contract re
 * The size of the shard to be stored (a standardized size).
 * The reward for first heartbeat (covering transfer of the shard)
 * The reward for intermediate heartbeats (for verifying the farmer still has the shard, e.g. 1 SJCX/heartbeat).
-* The reward for file retrieval (if the uploader wishes to retrieve the shard from the farmer).
+* The reward per shard retrieval (if the uploader wishes to retrieve the shard from the farmer at least once).
 * The number of heartbeats.
 * The heartbeat rate.
 * The amount of data checked per heartbeat.
+* The algorithm used to verify the file type (e.g. Swizzle, Merkle, etc.).
 
 Each contract (of a particular version type) would be hard-limited to a set value (e.g. 24 hours). Contracts would be encoded in an efficient binary format (e.g. SMILE) and transferred over the TeleHash (or other) decentralized communication framework.
 
@@ -70,6 +71,8 @@ Payments (1) and (3) would be larger than the heartbeat payments, hence the dumb
 Once the contract term completes, if the uploader does not wish to retrieve the shard yet, it may be cheaper for him to keep "extending the bar" rather than deal with the cost of transferring the shard to a new farmer.
 
 Alternatively, if one party wishes to leave the contract earlier, they could publish the heartbeat proof to the network (so other nodes may see it) and then publish the signed transaction with the SJCX amount that is less-than-agreed upon.
+
+*The dumbbell payment system will allow for interesting emergent behavior in the network. For some farmers, bandwidth will be expensive, so they can compete by accepting lower intermediate heartbeat payments to compensate for higher "bell" payments for shard uploading and downloading. Low-bandwidth farmers may become more suited for archiving less mutable shards and high-bandwidth farmers may be more competitive at hosting highly-mutable shards (or content for a CDN). High-bandwidth farmers could accept smaller "bell" payments and higher and/or more frequent heartbeat payments.*
 
 ### Disputes - "Tell the News"
 
