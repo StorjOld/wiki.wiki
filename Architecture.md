@@ -10,6 +10,8 @@ Before a user uploads his file to the Storj network, he must shard his file and 
 
 ## Farmer Selection
 
+Using TeleHash (or even ZeroMQ), you would broadcast a storage request to the Storj network depending on your storage needs. The simplest contract would include a desired price point for a given amount of storage. A farmer willing to meet this price point could respond affirmatively through the same decentralized messaging network.
+
 
 ## Challenges and Verification
 
