@@ -205,3 +205,10 @@ If an uploader does not wish to work with a semi-anonymous verification node, he
 In addition, trusted entities could build a "traditional" business running their own verification nodes. An uploader could contract with this service to issue challenges on their behalf.
 
 Ideally, such alternatives could be mixed and matched depending on the uploader's tastes.
+
+# Other Resources
+
+The Tribler team (and associates) have performed a lot of excellent research, e.g.:
+
+* [Vlad Dumitrescu's thesis](http://repository.tudelft.nl/assets/uuid:d2a72d3f-d28b-4d9d-998a-b030c2f28aed/thesis.pdf)
+* [Dispersy](https://github.com/Tribler/dispersy)
