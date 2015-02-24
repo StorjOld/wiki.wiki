@@ -6,7 +6,7 @@ This architecture document is intended to complement the Storj whitepaper; it is
 
 ## Chunking and Encryption
 
-Before a user uploads his file to the Storj network, he must shard his file and uniquely encrypt each shard.
+Before a user uploads his file to the Storj network, he must shard his file and uniquely encrypt each shard. Each shard would have erasure coding applied and could be reordered before being redundantly shared with other nodes. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard.
 
 ## Farmer Selection
 
@@ -43,12 +43,23 @@ Each contract (of a particular version type) would be hard-limited to a set valu
 
 Once a contract is agreed upon by the uploader and a farmer, a micropayment channel between the two parties. The micropayment structure would be a structured similar to a dumbbell:
 
-1. The initial "down payment" of SJCX would be large enough to cover the cost of transferring the shard from the uploader to the farmer.
-- Subsequent microchannel "payments" would be made after the farmer verifiably passes each heartbeat.
+1. The initial "down payment" of SJCX would be large enough to cover the cost of transferring the shard from the uploader to the farmer. This payment would be "made" after the farmer verifiably passes the first heartbeat.
+- Subsequent microchannel "payments" would be made after the farmer verifiably passes each subsequent heartbeat.
 - The final "end payment" would be paid if the uploader decides to retrieve his shard from the farmer.
 
 Payments (1) and (3) would be larger than the heartbeat payments, hence the dumbbell metaphor.
 
+Once the contract term completes, if the uploader does not wish to retrieve the shard yet, it may be cheaper for him to keep "extending the bar" rather than deal with the cost of transferring the shard to a new farmer.
+
+### Disputes - "Tell the News"
+
+If, during the course of a contract, one party engages in malicious behavior (effectively breaking the contract), both parties could broadcast the transaction history to the network so other nodes could update their trust values accordingly.
+
+## Payment -- "Time to Pay Up"
+
+Payments could be managed by each node running their own instance of `counterpartyd` or using a trusted node that has access to an uploader's private keys (a la Coinbase).
+
+---
 
 ## Challenges and Verification (Alternative System)
 
@@ -90,6 +101,8 @@ The coins will go to the farmer's address provided that the farmer submits a val
 
 To help prevent collusion between farmers and verifier nodes, challenges could be disbursed to a large percentage of nodes. Collusion would be highlighted by certain farmers meeting challenges distributed by certain verification nodes, but not by most verification nodes. An uploader (and any nodes watching these transactions) could then lower their trust values through a PageRank-like reputation system.
 
+---
+
 #### Verification Node Alternatives
 
 If an uploader does not wish to work with a semi-anonymous verification node, he could simply offload the challenges to one or more third-party devices he (or trusted friends or family members) control: a VPS, mobile phone or additional computer could all suffice with the correct software.
@@ -97,7 +110,6 @@ If an uploader does not wish to work with a semi-anonymous verification node, he
 In addition, trusted entities could build a "traditional" business running their own verification nodes. An uploader could contract with this service to issue challenges on their behalf.
 
 Ideally, such alternatives could be mixed and matched depending on the uploader's tastes.
-
 
 ## Reputation System
 
@@ -113,4 +125,4 @@ Data proxying may be used to help remedy instances where a relative imbalance in
 
 To get around this problem, the uploader can arrange to have his shard retrieved through a trusted third party with established trust on the network. If the withholding farmer does not comply, this trusted party can also report his low trust of the node. Unlike in the uploader's case, the rating of the trusted node will be weighted more highly on the network and thus be more damaging to the reputation of the belligerent farmer.
 
-Such data proxying can serve to help disincentivize cheating.
+Such data proxying can serve to help dis-incentivize cheating.
