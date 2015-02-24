@@ -52,7 +52,7 @@ Once an uploader has a sufficient trust matrix, he can broadcast his contract re
 * The size of the shard to be stored (a standardized size).
 * The reward for first heartbeat (covering transfer of the shard)
 * The reward for intermediate heartbeats (for verifying the farmer still has the shard, e.g. 1 SJCX/heartbeat).
-* The reward per shard retrieval (if the uploader wishes to retrieve the shard from the farmer at least once).
+* The reward per shard retrieval (if the uploader wishes to retrieve the shard from the farmer at least once). [An uploader could also "pre-pay" for a certain number of shard retrievals. A farmer would then provide a single-use token for each shard retrieval. These tokens could be shared with others to allow third-party's to retrieve shard content.]
 * The number of heartbeats.
 * The heartbeat rate.
 * The amount of data checked per heartbeat.
@@ -93,20 +93,52 @@ During initialization of the uploader's software, this formula could be generate
 
 An uploader could swap in different modules to enable more advanced optimization as well (e.g. using neural networks or other adaptive algorithms).
 
-
 ### Disputes - "Tell the News"
 
 If, during the course of a contract, one party engages in malicious behavior (effectively breaking the contract), both parties could broadcast the transaction history to the network so other nodes could update their trust values accordingly.
 
 To help maintain fair contracts, it is beneficial to have a decent number of "observer nodes" that each party (uploader and farmer) syndicates their interactions to. This "jury of your peers" could help identify cheating and minimize the power imbalance that could occur if a highly trusted node interacts malicious with a less trusted or "green"/new node.
 
+## Reputation System and Legitimizing Contracts
+
+Reputation is a key aspect of the Storj platform. In the most abstract form, a trust system takes events--observed or reported--and converts them into probabilities for future events. For instance, you could take a list of observed heartbeats and file retrievals from a farmer and use Bayesian inference to predict the probability of whether a file will be retrievable from a given farmer.
+
+### Signed Broadcasts
+
+Nodes wishing to build their trust graphs may watch other nodes and participate in "observer" groups. Such observers would watch for cryptographically signed broadcasts from an uploader indicating the offloading of challenge sets and their corresponding timings. These observer nodes could then watch the verifier node to ensure that the challenges are broadcast at the appropriate time. If they are not, each observer node could lower their trust level for the given node. In a PageRank-like reputation system, this would enable a poor reputation to be relayed to the rest of the network faster, especially if the observer nodes themselves have good reputations.
+
+By taking part in many "observer groups" to the satisfaction of involved parties (e.g. a farmer and uploader), an observer's own reputation could increase. Thus, observing could be a "cheap" way to build reputation initially (and even on an ongoing basis) without needing to risk as many contracts or interactions with less trusted nodes.
+
+Observer nodes could listen to as much or as little data as they wish that is broadcasted from other nodes (by subscribing to them). Nodes could even collectively build a "trust explorer" to allow exploring contract history (akin to blockchain.info).
+
+### Watching Contracts
+
+Specifically, when a farmer and uploader wish to finalize a contract negotiation, they can broadcast their contracts to local nodes which would record them into a "contract ledger." The observer nodes would then watch for events associated with those contracts in order to build or remove trust for each node involved in the contract.
+
+### Data Proxying
+
+Data proxying may be used to help remedy instances where a relative imbalance in trust between two nodes is abused. Imagine a situation where a novice uploader (with an under-established reputation) prepays to upload a file shard to a farmer. A farmer successfully validates his maintenance of the shard by passing several heartbeats then, when the uploader wishes to retrieve his shard, the farmer refuses. The uploader may significantly debase his trust of the farmer, however because of the uploader's unestablished reputation (and the well-established reputation of the farmer), his trust rating may not hold a great deal of weight with other nodes.
+
+To get around this problem, the uploader can arrange to have his shard retrieved through a trusted third party with established trust on the network. If the withholding farmer does not comply, this trusted party can also report his low trust of the node. Unlike in the uploader's case, the rating of the trusted node will be weighted more highly on the network and thus be more damaging to the reputation of the belligerent farmer.
+
+Such data proxying can serve to help dis-incentivize cheating.
+
 ## Payment -- "Time to Pay Up"
 
 Payments could be managed by each node running their own instance of `counterpartyd` or using a trusted node that has access to an uploader's private keys (a la Coinbase).
 
----
+### Retrieving Shards
 
-## Challenges and Verification (Alternative System)
+In addition to a farmer directly retrieving a shard from a farmer, a verification node can act as an intermediary between a farmer and several parties (e.g. content consumers on a website). A farmer could receive requests for data, then send access keys to a verification node asking for payment for the download.
+
+A third-party could then begin downloading shard chunks (pieces of each shard) from the farmer and the verification node can increment a micropayment channel as the downloader confirms that each chunk is received.
+
+Tokens could also enable a JavaScript application in a browser, for example, download content directly from a farmer without having to worry about payment (as long as it has several secret one-time use keys to access the data).
+
+---
+**(Alternative System)**
+
+## Challenges and Verification
 
 As discussed in the Storj whitepaper, challenges are used to verify that a farmer is still holding a given file shard. The Storj `downstream` stack currently uses Merkle or Swizzle routines to generate these challenges, but other systems agreeable to the uploader and farmer may also be swapped in.
 
@@ -155,21 +187,3 @@ If an uploader does not wish to work with a semi-anonymous verification node, he
 In addition, trusted entities could build a "traditional" business running their own verification nodes. An uploader could contract with this service to issue challenges on their behalf.
 
 Ideally, such alternatives could be mixed and matched depending on the uploader's tastes.
-
-## Reputation System
-
-Reputation is a key aspect of the Storj platform. In the most abstract form, a trust system takes events--observed or reported--and converts them into probabilities for future events. For instance, you could take a list of observed heartbeats and file retrievals from a farmer and use Bayesian inference to predict the probability of whether a file will be retrievable from a given farmer.
-
-### Signed Broadcasts
-
-Nodes wishing to build their trust graphs may watch other nodes and participate in "observer" groups. Such observers would watch for cryptographically signed broadcasts from an uploader indicating the offloading of challenge sets and their corresponding timings. These observer nodes could then watch the verifier node to ensure that the challenges are broadcast at the appropriate time. If they are not, each observer node could lower their trust level for the given node. In a PageRank-like reputation system, this would enable a poor reputation to be relayed to the rest of the network faster, especially if the observer nodes themselves have good reputations.
-
-By taking part in many "observer groups" to the satisfaction of involved parties (e.g. a farmer and uploader), an observer's own reputation could increase. Thus, observing could be a "cheap" way to build reputation initially (and even on an ongoing basis) without needing to risk as many contracts or interactions with less trusted nodes.
-
-### Data Proxying
-
-Data proxying may be used to help remedy instances where a relative imbalance in trust between two nodes is abused. Imagine a situation where a novice uploader (with an under-established reputation) prepays to upload a file shard to a farmer. A farmer successfully validates his maintenance of the shard by passing several heartbeats then, when the uploader wishes to retrieve his shard, the farmer refuses. The uploader may significantly debase his trust of the farmer, however because of the uploader's unestablished reputation (and the well-established reputation of the farmer), his trust rating may not hold a great deal of weight with other nodes.
-
-To get around this problem, the uploader can arrange to have his shard retrieved through a trusted third party with established trust on the network. If the withholding farmer does not comply, this trusted party can also report his low trust of the node. Unlike in the uploader's case, the rating of the trusted node will be weighted more highly on the network and thus be more damaging to the reputation of the belligerent farmer.
-
-Such data proxying can serve to help dis-incentivize cheating.
