@@ -50,6 +50,8 @@ If an uploader does not wish to work with a semi-anonymous verification node, he
 
 In addition, trusted entities could build a "traditional" business running their own verification nodes. An uploader could contract with this service to issue challenges on their behalf.
 
+Ideally, such alternatives could be mixed and matched depending on the uploader's tastes.
+
 
 ## Reputation System
 
