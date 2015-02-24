@@ -12,3 +12,4 @@ Data proxying may be used to help remedy instances where a relative imbalance in
 
 To get around this problem, the uploader can arrange to have his shard retrieved through a trusted third party with established trust on the network. If the withholding farmer does not comply, this trusted party can also report his low trust of the node. Unlike in the uploader's case, the rating of the trusted node will be weighted more highly on the network and thus be more damaging to the reputation of the belligerent farmer.
 
+Such data proxying can serve to help disincentivize cheating.
