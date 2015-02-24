@@ -12,6 +12,9 @@ Before a user uploads his file to the Storj network, he must shard his file and 
 
 Using TeleHash (or even ZeroMQ), you would broadcast a storage request to the Storj network depending on your storage needs. The simplest contract would include a desired price point for a given amount of storage. A farmer willing to meet this price point could respond affirmatively through the same decentralized messaging network.
 
+### Reputation Querying
+
+Before engaging a contract with a specified farmer, an uploader can query the network to request each node's trust score of the farmer in question. In a PageRank reputation system, the trust score could come from direct interactions with the farmer in question, or through trust scores/trust graphs retrieved from other trusted nodes. The uploader can continue to query the network until he is satisfied that his trust score is representative of the farmer's integrity.
 
 ## Challenges and Verification
 
