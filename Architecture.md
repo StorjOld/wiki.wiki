@@ -43,9 +43,9 @@ Each contract (of a particular version type) would be hard-limited to a set valu
 
 Once a contract is agreed upon by the uploader and a farmer, a micropayment channel between the two parties. The micropayment structure would be a structured similar to a dumbbell:
 
-(1) The initial "down payment" of SJCX would be large enough to cover the cost of transferring the shard from the uploader to the farmer.
-(2) Subsequent microchannel "payments" would be made after the farmer verifiably passes each heartbeat.
-(3) The final "end payment" would be paid if the uploader decides to retrieve his shard from the farmer.
+- The initial "down payment" of SJCX would be large enough to cover the cost of transferring the shard from the uploader to the farmer.
+- Subsequent microchannel "payments" would be made after the farmer verifiably passes each heartbeat.
+- The final "end payment" would be paid if the uploader decides to retrieve his shard from the farmer.
 
 Payments (1) and (3) would be larger than the heartbeat payments, hence the dumbbell metaphor.
 
