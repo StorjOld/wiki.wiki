@@ -44,6 +44,13 @@ The coins will go to the farmer's address provided that the farmer submits a val
 
 To help prevent collusion between farmers and verifier nodes, challenges could be disbursed to a large percentage of nodes. Collusion would be highlighted by certain farmers meeting challenges distributed by certain verification nodes, but not by most verification nodes. An uploader (and any nodes watching these transactions) could then lower their trust values through a PageRank-like reputation system.
 
+#### Verification Node Alternatives
+
+If an uploader does not wish to work with a semi-anonymous verification node, he could simply offload the challenges to one or more third-party devices he (or trusted friends or family members) control: a VPS, mobile phone or additional computer could all suffice with the correct software.
+
+In addition, trusted entities could build a "traditional" business running their own verification nodes. An uploader could contract with this service to issue challenges on their behalf.
+
+
 ## Reputation System
 
 Reputation is a key aspect of the Storj platform. In the most abstract form, a trust system takes events--observed or reported--and converts them into probabilities for future events. For instance, you could take a list of observed heartbeats and file retrievals from a farmer and use Bayesian inference to predict the probability of whether a file will be retrievable from a given farmer.
