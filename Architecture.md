@@ -36,8 +36,10 @@ It is possible that new farmers and new uploaders could end up pairing with each
 
 Once an uploader has a sufficient trust matrix, he can broadcast his contract request in a standardized format containing:
 
-* The number of shards to be stored (by various farmers, assuming shards are a standardized file size, e.g. 32 MB).
-* The reward per successful heartbeat (e.g. 1 SJCX/heartbeat).
+* The size of the shard to be stored (a standardized size).
+* The reward for first heartbeat (covering transfer of the shard)
+* The reward for intermediate heartbeats (for verifying the farmer still has the shard, e.g. 1 SJCX/heartbeat).
+* The reward for file retrieval (if the uploader wishes to retrieve the shard from the farmer).
 
 Each contract (of a particular version type) would be hard-limited to a set value (e.g. 24 hours).
 
@@ -50,6 +52,8 @@ Once a contract is agreed upon by the uploader and a farmer, a micropayment chan
 Payments (1) and (3) would be larger than the heartbeat payments, hence the dumbbell metaphor.
 
 Once the contract term completes, if the uploader does not wish to retrieve the shard yet, it may be cheaper for him to keep "extending the bar" rather than deal with the cost of transferring the shard to a new farmer.
+
+Alternatively, if one party wishes to leave the contract earlier, they could publish the heartbeat proof to the network (so other nodes may see it) and then publish the signed transaction with the SJCX amount that is less-than-agreed upon.
 
 ### Disputes - "Tell the News"
 
