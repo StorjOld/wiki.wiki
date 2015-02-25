@@ -8,11 +8,11 @@
 
 - Shard - Piece of an encrypted file. 
 
-## 1) Sharding and Encryption
+## Sharding and Encryption
 
 Before a user uploads their file to the Storj network, they must split their file into piece and uniquely encrypt each piece (called a shard). Each shard is [erasure coding](http://searchstorage.techtarget.com/definition/erasure-coding) (with a unique k and n) applied. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard. Simple redundancy may also be used. 
 
-## 2) Shard Size - "Right Shoe for the Right Foot"
+## Shard Size - "Right Shoe for the Right Foot"
 
 To minimize overhead on the network, chunks should be dynamically sized depending on their anticipated utilization and mutability. Files which are less likely to be modified (e.g. archival files) can be collected into larger shards, while more frequently accessed files can be collected and/or broken down into smaller shards.
 
@@ -25,15 +25,15 @@ Intelligent sharding could be achieved by various drop-in modules in the uploade
 
 Once the sharding process is complete, you will have a collection of shards ready to upload with anticipated lifetimes for each (i.e. before you would need to modify the shard contents).
 
-## 3) Data Transfer
+## Data Transfer
 
 Instead of using BitTorrent or `libtorrent`, Storj will use the Swift transfer protocol `libswift` (libswift.org). LibSwift is newer than BitTorrent, but has several advantages including not requiring any metadata (e.g. no torrent files), LEDBAT, etc. Most importantly, it works at the protocol level so is ultimately much simpler than BitTorrent.
 
-## 4) Farmer Selection
+## Farmer Selection
 
 Using TeleHash (or even ZeroMQ), you would broadcast a storage request to the Storj network depending on your storage needs. The simplest contract would include a desired price point for a given amount of storage. A farmer willing to meet this price point could respond affirmatively through the same decentralized messaging network.
 
-### 5) Reputation Querying - "Watch and Listen"
+### Reputation Querying - "Watch and Listen"
 
 Before engaging a contract with a specified farmer, an uploader can query the network to request each node's trust score of the farmer in question. In a PageRank reputation system, the trust score could come from direct interactions with the farmer in question, or through trust scores/trust graphs retrieved from other trusted nodes. The uploader can continue to query the network until he is satisfied that his trust score is representative of the farmer's integrity.
 
@@ -53,7 +53,7 @@ However, if you are a "newbie" to the network, you'll also want to ensure your r
 
 It is possible that new farmers and new uploaders could end up pairing with each other in the beginning until their reputation values are high enough to engage more frequently with the network at large. Because of this, you may wish to maintain a local copy of your files until you are able to interact with sufficiently trusted nodes.
 
-## 6) Contract Negotiation - "Haggling"
+## Contract Negotiation - "Haggling"
 
 Once an uploader has a sufficient trust matrix, he can broadcast his contract request in a standardized format containing some or all of the following:
 
@@ -87,7 +87,7 @@ Alternatively, if one party wishes to leave the contract earlier, they could pub
 
 *The dumbbell payment system will allow for interesting emergent behavior in the network. For some farmers, bandwidth will be expensive, so they can compete by accepting lower intermediate heartbeat payments to compensate for higher "bell" payments for shard uploading and downloading. Low-bandwidth farmers may become more suited for archiving less mutable shards and high-bandwidth farmers may be more competitive at hosting highly-mutable shards (or content for a CDN). High-bandwidth farmers could accept smaller "bell" payments and higher and/or more frequent heartbeat payments.*
 
-### 7) Contract Matching and Market Dynamics
+### Contract Matching and Market Dynamics
 
 Contract dynamics can follow similar principles seen in other exchanges. Entities can place "limit orders" or "market orders" setting the price or terms of a possible contract. If an entity finds that there are better terms, he would immediately match with the other node and begin a contract. If there isn't a match, the order would sit until someone else places a matching order.
 
