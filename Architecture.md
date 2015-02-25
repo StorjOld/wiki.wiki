@@ -10,7 +10,7 @@
 
 ## 1) Sharding and Encryption
 
-Before a user uploads their file to the Storj network, they must shard their file and uniquely encrypt each shard. Each shard is erasure coding (with a unique k and n) applied. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard. Simple redundancy may also be used. 
+Before a user uploads their file to the Storj network, they must split their file into piece and uniquely encrypt each piece (called a shard). Each shard is [erasure coding](http://searchstorage.techtarget.com/definition/erasure-coding) (with a unique k and n) applied. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard. Simple redundancy may also be used. 
 
 ## 2) Shard Size - "Right Shoe for the Right Foot"
 
