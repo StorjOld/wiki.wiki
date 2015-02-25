@@ -151,7 +151,7 @@ Payments could be managed by each node running their own instance of `counterpar
 
 ### Retrieving Shards
 
-In addition to a farmer directly retrieving a shard from a farmer, a verification node can act as an intermediary between a farmer and several parties (e.g. content consumers on a website). A farmer could receive requests for data, then send access keys to a verification node asking for payment for the download.
+In addition to an uploader directly retrieving a shard from a farmer, a verification node can act as an intermediary between a farmer and several parties (e.g. content consumers on a website). A farmer could receive requests for data, then send access keys to a verification node asking for payment for the download.
 
 A third-party could then begin downloading shard chunks (pieces of each shard) from the farmer and the verification node can increment a micropayment channel as the downloader confirms that each chunk is received.
 
