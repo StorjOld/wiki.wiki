@@ -167,7 +167,7 @@ An uploader could also "pre-pay" for a certain number of shard retrievals. A far
 
 ## Reputation System and Legitimizing Contracts
 
-Reputation is a key aspect of the Storj platform. In the most abstract form, a trust system takes events--observed or reported--and converts them into probabilities for future events. For instance, you could take a list of observed heartbeats and shard retrievals from a farmer and use Bayesian inference to predict the probability of whether a shard will be retrievable from a given farmer.
+Reputation is a key aspect of the Storj platform. In the most abstract form, a reputation system takes events--observed or reported--and converts them into probabilities for future events. For instance, you could take a list of observed heartbeats and shard retrievals from a farmer and use Bayesian inference to predict the probability of whether a shard will be retrievable from a given farmer.
 
 Each node maintains a local PageRank reputation graph of the network. This graph associates other nodes’ cryptographic signatures with a trust ranking. Using a signature will allow an entity to change IP addresses and broadcast their new association without losing their established trust.
 
@@ -275,4 +275,3 @@ The Tribler team (and associates) have performed a lot of excellent research, e.
 
 * [Vlad Dumitrescu's thesis](http://repository.tudelft.nl/assets/uuid:d2a72d3f-d28b-4d9d-998a-b030c2f28aed/thesis.pdf)
 * [Dispersy](https://github.com/Tribler/dispersy)
-
