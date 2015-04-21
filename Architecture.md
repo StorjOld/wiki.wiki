@@ -16,7 +16,12 @@ Storj’s core is a set of interlocking data transfer, storage verification, neg
 
 Additional features such as file preparation and reputation will be implemented as configurable modules, and will allow for 3rd party alterations or replacements. Storj core will include basic modules pre-configured to safe settings.
 
+Storj platform would divided into 5 layers, which are ‘Messaging’, ‘Router’, ‘Service Provider’, ‘Service Consumer’, ‘Payment Channel’. All layers are abstracted like [OSI reference model](http://en.wikipedia.org/wiki/OSI_model), which means these layers can be substituted individually. 
+
+![](http://i.imgur.com/Vh9C4IW.png)
+
 ## Communication and Data Transfer
+
 Communication between nodes will be handled by Telehash, or a similar decentralized communication framework. Messages will be signed, publicly broadcast, and auditable by interested third parties.
 
 Instead of using BitTorrent via the `libtorrent` library, Storj will use the Swift transfer protocol `libswift` (libswift.org). LibSwift is newer than BitTorrent, but has several advantages including not requiring any metadata (e.g. no torrent files), LEDBAT, etc. Most importantly, it works at the protocol level so is ultimately much simpler than BitTorrent.
@@ -157,6 +162,20 @@ Either party may terminate the contract early by refusing to participate in the 
 
 *The dumbbell payment system will allow for interesting emergent behavior in the network. For some farmers, bandwidth will be expensive, so they can compete by accepting lower intermediate heartbeat payments to compensate for higher "bell" payments for shard uploading and downloading. Low-bandwidth farmers may become more suited for archiving less mutable shards and high-bandwidth farmers may be more competitive at hosting highly-mutable shards (or content for a CDN). High-bandwidth farmers could accept smaller "bell" payments and higher and/or more frequent heartbeat payments.*
 
+### Recorded Contract Status
+
+The transaction built in the micro-payment channel will include a status code in the OP_RETURN field. This status will be updated each time the micropayment channel is incremented. Status codes will be prefixed for easy identification and to prevent overlap with random data.
+
+In early versions the state will be a simple "resolved successfully" or "incomplete." A published transaction with an "incomplete" status indicates some party defaulting on the contract. More statuses and metadata (eg. successful heartbeats, tolerated failures, etc) can be added in later versions.
+
+Because contract status is updated each time the micropayment channel is incremented, and then permanently stored in the blockchain, other nodes can easily scan the blockchain to examine the past actions of potential partner nodes.
+
+### Multi-sig Micropayment Channels
+
+In some cases the farmer and uploader may opt to pre-select an arbitration nodes. The micropayment channel is then set up with 2-of-3 multi-sig, with 1 key for each party. If the transaction completes satisfactorily, both farmer and uploader sign, and no arbitration is needed. If there is a dispute, the farmer and uploader submit their resolution transactions to the arbitrator, who signs and submits one of them, based on his decision.
+
+More complex arbitration arrangements are conceivable with m-of-n key distribution or threshold signatures.
+
 ### Alternate Retrieval Payment Systems
 
 In addition to an uploader directly retrieving a shard from a farmer, a verification node can act as an intermediary between a farmer and several parties (e.g. content consumers on a website). A farmer could receive requests for data, then send access keys to a verification node asking for payment for the download.
@@ -204,6 +223,31 @@ For instance, when a farmer and uploader wish to finalize a contract negotiation
 By taking part in many "observer groups" to the satisfaction of involved parties (e.g. a farmer and uploader), an observer's own reputation could increase. Thus, observing could be a "cheap" way to build reputation initially (and even on an ongoing basis) without needing to risk as many contracts or interactions with less trusted nodes.
 
 Observer nodes could even collectively build a "trust explorer" to allow exploring contract history (akin to blockchain.info).
+
+### TrustDavis
+
+![](http://i.imgur.com/VkbRZN7.png)
+
+[TrustDavis](http://web.cs.ucdavis.edu/~defigued/index_files/trustdavis.pdf) is an  online  reputation  system
+that provides insurance against trade fraud by leveraging existing relationships between players. In Storj,
+farmer would have insurers who believe the farmer never breaks contracts. The farmer would pay fee(premium) to be insured to insurer. The insurers would pay insurance that is bigger than premium. If contracts would finish successfully, insurers receive premium and insurance they paid. If contracts failed, insurers would receive premium, but insurance would go to the uploader's pocket.
+
+The farmer could hedge the risk with some premium. The more number of their success contracts would increase, the less the premium would be because the trust would increase. On the contrary, once the farmer would break a contract, insurers would never insure them.
+
+What happens when the farmer would claim but uploader would claim against it? We would make the use of [Prisoner's Dilemma](http://en.wikipedia.org/wiki/Prisoner%27s_dilemma). Insurers would vote which one is correct. Majority would win, and minority insurer’s premium would be confiscated. Insurers would be afraid of confiscation so they would be honest. And because all contracts could be verified by 3rd party, we could impose fatal punishments to ‘liars’.
+
+* storing sjcxs from insurers,uploaders and farmers(insures of uploader and famer must be same)
+* accept the claims from downloader and uploader
+  1. if uploader and downloader claims ‘success, then ‘success’
+  1. if uploader claims and downloader says nothing(expired), then ‘failed on downloader side’
+  1. if downloader claims and uploader says nothing(expired), then ‘failed on uploader side’
+* if uploader/downloader claims and downloader/uploader claims againt it:
+  1. insurers for uploader and downloader check which is correct
+  1. vote the check result.
+  1. decide the result by majority.
+  1. if result is not even, minority insurers lost premium.
+  1. if result is even, all insurers lost premium and both uploader and famer get insurance.
+
 
 ### Data Proxying
 
@@ -268,6 +312,10 @@ If an uploader does not wish to work with a semi-anonymous verification node, he
 In addition, trusted entities could build a "traditional" business running their own verification nodes. An uploader could contract with this service to issue challenges on their behalf.
 
 Ideally, such alternatives could be mixed and matched depending on the uploader's tastes.
+
+# Flowchart of Storj
+[This pdf](https://github.com/storj/wiki/raw/master/storj_flowchart.pdf) shows the part of flowchart of Storj. For now only farmer and uploader are considered.
+
 
 # Other Resources
 
