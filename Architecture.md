@@ -180,7 +180,7 @@ More complex arbitration arrangements are conceivable with m-of-n key distributi
 
 In addition to an uploader directly retrieving a shard from a farmer, a verification node can act as an intermediary between a farmer and several parties (e.g. content consumers on a website). A farmer could receive requests for data, then send access keys to a verification node asking for payment for the download.
 
-A third-party could then begin downloading shard slices (pieces of each shard) from the farmer and the verification node can increment a micropayment channel as the downloader confirms that each slice is received.
+A third-party could then begin downloading shard slices (pieces of each shard) from the farmer and the verification node can increment a micropayment channel as the uploader confirms that each slice is received.
 
 An uploader could also "pre-pay" for a certain number of shard retrievals. A farmer would then provide a single-use token for each shard retrieval. These tokens could be shared with others to allow third-parties to retrieve shard content. Tokens could also enable a JavaScript application in a browser, for example, download content directly from a farmer without having to worry about payment (as long as it has several secret one-time use keys to access the data).
 
@@ -236,13 +236,14 @@ The farmer could hedge the risk with some premium. The more number of their succ
 
 What happens when the farmer would claim but uploader would claim against it? We would make the use of [Prisoner's Dilemma](http://en.wikipedia.org/wiki/Prisoner%27s_dilemma). Insurers would vote which one is correct. Majority would win, and minority insurer’s premium would be confiscated. Insurers would be afraid of confiscation so they would be honest. And because all contracts could be verified by 3rd party, we could impose fatal punishments to ‘liars’.
 
-* storing sjcxs from insurers,uploaders and farmers(insures of uploader and famer must be same)
-* accept the claims from downloader and uploader
-  1. if uploader and downloader claims ‘success, then ‘success’
-  1. if uploader claims and downloader says nothing(expired), then ‘failed on downloader side’
-  1. if downloader claims and uploader says nothing(expired), then ‘failed on uploader side’
-* if uploader/downloader claims and downloader/uploader claims againt it:
-  1. insurers for uploader and downloader check which is correct
+The sequence of TrustDavis would be like below:
+* The counterparty contract stores sjcxs from insurers,uploaders and farmers(number of insures of uploader and famer must be same)
+* The counterparty contract accepts the claims from farmer and uploader
+  1. if uploader and farmer claims ‘success, then ‘success’
+  1. if uploader claims and farmer says nothing(expired), then ‘failed on farmer side’
+  1. if farmer claims and uploader says nothing(expired), then ‘failed on uploader side’
+* if uploader/farmer claims and farmer/uploader claims againt it:
+  1. insurers for uploader and farmer check which is correct
   1. vote the check result.
   1. decide the result by majority.
   1. if result is not even, minority insurers lost premium.
