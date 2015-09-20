@@ -6,9 +6,9 @@
 
 ## Definitions
 
-- Shard - A piece of an encrypted file assigned to a farmer.
+- Shard - A piece of an encrypted data.
 - Farmer - A node offering storage to the network.
-- Uploader - A node purchasing storage services from a set of farmers.
+- Client - A node purchasing storage services from farmers.
 
 ## Core Concept
 
@@ -16,9 +16,7 @@ Storj’s core is a set of interlocking data transfer, storage verification, neg
 
 Additional features such as file preparation and reputation will be implemented as configurable modules, and will allow for 3rd party alterations or replacements. Storj core will include basic modules pre-configured to safe settings.
 
-Storj platform would divided into 5 layers, which are ‘Messaging’, ‘Router’, ‘Service Provider’, ‘Service Consumer’, ‘Payment Channel’. All layers are abstracted like [OSI reference model](http://en.wikipedia.org/wiki/OSI_model), which means these layers can be substituted individually. 
-
-![](http://i.imgur.com/Vh9C4IW.png)
+Storj platform would divided into layers, such as ‘Communication’, ‘Encryption’, ‘Service Provider’, ‘Service Consumer’, ‘Payment Channel’. All layers are abstracted like [OSI reference model](http://en.wikipedia.org/wiki/OSI_model), which means these layers are interchangeable. 
 
 ## Layer 0 - Communication
 
