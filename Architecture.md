@@ -28,6 +28,10 @@ A shard does not have a fixed size, instead the market will find out what the op
 
 It is at the discretion of each client as to how data/files are collected and/or broken down into smaller shards.
 
+## Dynamic configuration
+
+Each layer will be supplied a configuration object where it obtains its configuration values. This will allow intelligent high level clients to control the low level protocol inner working.
+
 ## Layer 0 - Communication
 
 This is the lowest layer in the Storj protocol stack. Initially IRC/DCC will be used to bootstrap the communication layer, but may be replaced at a later stage if it proves insufficient.
@@ -48,10 +52,20 @@ Cons:
 
  * Requires a network of voluntary servers.
 
+## Layer 1 - Encryption and Authentication
+
+Almost everything is encrypted in storj and the encryption layer is responsible for this.
+
+ * Broadcasts: Unencrypted as they need to be public by design
+ * Node messaging: Asymmetrically encrypted so only the receiving party can decrypt. 
+ * Node discovery: Establishes an encrypted authenticated communication channel between nodes.
+ * Data transfer: Asymmetrically or symmetrically encrypted so the storing node cannot view the data.
+
+
+
+
 
 ### Optional Modules
-
-A recommended module will be included that uniquely encrypts each shard. This prevents malicious farmers and third parties from reading stored data. 
 
 Another recommended module will be included to apply [erasure coding](http://searchstorage.techtarget.com/definition/erasure-coding) to each shard. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard. Erasure encoding can introduce significant overhead, so the module will come with a variety of default profiles. 
 
