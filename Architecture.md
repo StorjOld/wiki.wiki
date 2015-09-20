@@ -52,20 +52,26 @@ Cons:
 
  * Requires a network of voluntary servers.
 
-## Layer 1 - Security
+## Layer 1 - Throttle
 
-The security layer is responsible for encryption and authentication. Almost everything is encrypted in storj anything that requires authentication but fails is immediately dropped.
+Restricts network IO to configured bandwidth limits.
 
- * Broadcasts: Unencrypted as they need to be public by design
+## Layer 2 - Firewall
+
+The firewall layer is responsible for security and makes sure everything is properly encrypted and authenticated. Almost everything is encrypted in storj anything that requires authentication but fails is immediately dropped.
+
+ * Broadcasts: Unencrypted as they need to be public by design.
  * Node messaging: Asymmetrically encrypted so only the receiving party can decrypt. 
  * Node discovery: Establishes an encrypted authenticated communication channel between nodes.
  * Data transfer: Asymmetrically or symmetrically encrypted so the storing node cannot view the data.
 
-## Layer 2 - Validation
+Additional filters such as black/white lists may be provided by high level clients.
 
-Messages and data are validated according to the storj protocol specification. Anything that is invalid is immediately dropped. Additional validation modules such as black/white list may be provided by high level clients.
+## Layer 3 - Validation
 
-## Layer 3 - Dispatcher
+Messages and data are validated according to the storj protocol specification. Anything that is invalid is immediately dropped. 
+
+## Layer 4 - Dispatcher
 
 The dispatcher is responsible for handling incoming/outgoing messages/data and routing them to the appropriate modules.
 
