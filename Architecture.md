@@ -54,21 +54,23 @@ Cons:
 
 ## Layer 1 - Encryption and Authentication
 
-Almost everything is encrypted in storj and the encryption layer is responsible for this.
+Almost everything is encrypted in storj and the encryption layer is responsible for this. Anything that requires authentication but fails is immediately dropped.
 
  * Broadcasts: Unencrypted as they need to be public by design
  * Node messaging: Asymmetrically encrypted so only the receiving party can decrypt. 
  * Node discovery: Establishes an encrypted authenticated communication channel between nodes.
  * Data transfer: Asymmetrically or symmetrically encrypted so the storing node cannot view the data.
 
+## Layer 2 - Validation
+
+Messages and data are validated according to the storj protocol specification. Anything that is invalid is immediately dropped. Additional validation modules such as black/white list may be provided by high level clients.
 
 
 
 
-### Optional Modules
+## Optional Modules
 
 Another recommended module will be included to apply [erasure coding](http://searchstorage.techtarget.com/definition/erasure-coding) to each shard. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard. Erasure encoding can introduce significant overhead, so the module will come with a variety of default profiles. 
-
 
 ## Contracting
 
