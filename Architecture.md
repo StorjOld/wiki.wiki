@@ -13,6 +13,7 @@ Additional features such as file preparation and reputation will be implemented 
 
 Storj platform would divided into layers, such as ‘Communication’, ‘Encryption’, ‘Service Provider’, ‘Service Consumer’, ‘Payment Channel’. All layers are abstracted like [OSI reference model](http://en.wikipedia.org/wiki/OSI_model), which means these layers are interchangeable. 
 
+See https://github.com/Storj/storjnode/blob/develop/docs/stack.rst for the current stack.
 
 ## Definitions
 
@@ -27,54 +28,6 @@ At the lowest level the storj protocol only knows of data shards addressed by th
 A shard does not have a fixed size, instead the market will find out what the optimal shard size is for different use cases according to storage duration/latency/bandwidth etc..
 
 It is at the discretion of each client as to how data/files are collected and/or broken down into smaller shards.
-
-## Layer X - Dynamic configuration
-
-Each layer will be supplied a configuration object where it obtains its configuration values. This will allow intelligent high level clients to control the low level protocol inner working.
-
-## Layer 0 - Communication
-
-This is the lowest layer in the Storj protocol stack. Initially IRC/DCC will be used to bootstrap the communication layer, but may be replaced at a later stage if it proves insufficient.
-
-Responsibilities:
-
- * Broadcasts (storage requests/offers)
- * Node messaging
- * Node discovery
- * Data transfer
-
-Pros:
-
- * Well established (many libs, tools and well tested)
- * NAT traversal.
-
-Cons:
-
- * Requires a network of voluntary servers.
-
-## Layer 1 - Throttle
-
-Restricts network IO to configured bandwidth limits.
-
-## Layer 2 - Firewall
-
-The firewall layer is responsible for security and makes sure everything is properly encrypted and authenticated. Almost everything is encrypted in storj anything that requires authentication but fails is immediately dropped.
-
- * Broadcasts: Unencrypted as they need to be public by design.
- * Node messaging: Asymmetrically encrypted so only the receiving party can decrypt. 
- * Node discovery: Establishes an encrypted authenticated communication channel between nodes.
- * Data transfer: Asymmetrically or symmetrically encrypted so the storing node cannot view the data.
-
-Additional filters such as black/white lists may be provided by high level clients.
-
-## Layer 3 - Validation
-
-Messages and data are validated according to the storj protocol specification. Anything that is invalid is immediately dropped. 
-
-## Layer 4 - Dispatcher
-
-The dispatcher is responsible for handling incoming/outgoing messages/data and routing them to the appropriate modules.
-
 
 ## Optional Modules
 
