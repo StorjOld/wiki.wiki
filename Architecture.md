@@ -65,7 +65,9 @@ The security layer is responsible for encryption and authentication. Almost ever
 
 Messages and data are validated according to the storj protocol specification. Anything that is invalid is immediately dropped. Additional validation modules such as black/white list may be provided by high level clients.
 
+## Layer 3 - Dispatcher
 
+The dispatcher is responsible for handling incoming/outgoing messages/data and routing them to the appropriate modules.
 
 
 ## Optional Modules
