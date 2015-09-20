@@ -28,7 +28,7 @@ A shard does not have a fixed size, instead the market will find out what the op
 
 It is at the discretion of each client as to how data/files are collected and/or broken down into smaller shards.
 
-## Dynamic configuration
+## Layer X - Dynamic configuration
 
 Each layer will be supplied a configuration object where it obtains its configuration values. This will allow intelligent high level clients to control the low level protocol inner working.
 
