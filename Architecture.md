@@ -42,20 +42,13 @@ Cons:
  * Requires a network of voluntary servers.
 
 
-## File Preparation
+## Shards
 
-Before a user uploads their file to the Storj network, they must split their file into one or more pieces, called shards.
+At the lowest level the storj protocol only knows of data shards addressed by there sha256 hash.
 
-### Shard Size - "Right Shoe for the Right Foot"
+A shard does not have a fixed size, instead the market will find out what the optimal shard size is for different use cases according to storage duration/latency/bandwidth etc..
 
-To minimize overhead on the network, shard size should be selected depending on anticipated utilization and mutability. Files which are less likely to be modified (e.g. archival files) can be collected into larger shards, while more frequently accessed files can be collected and/or broken down into smaller shards.
-
-Intelligent sharding could be achieved by various drop-in modules in the uploader software. Different options (which may be combined) could include:
-
-* Examining the "created" and "last accessed" statistics on given files and using this to determine likelihood of mutability.
-* Grouping files by file type: document files may be more likely to change than PDFs, for example.
-* Specifying a simple minimum shard size (e.g. 100 MB) and grouping files together if they are smaller than that shard size.
-* Train an intelligent classifier to learn how you organize your files and predict the optimal shard size and organization. See [this](http://clgiles.ist.psu.edu/papers/AAAI-97.intelligent.file.organization.pdf) and [this](http://www.allhands.org.uk/2007/proceedings/papers/810.pdf).
+It is at the discretion of each client as to how data/files are collected and/or broken down into smaller shards.
 
 
 ### Optional Modules
@@ -63,6 +56,7 @@ Intelligent sharding could be achieved by various drop-in modules in the uploade
 A recommended module will be included that uniquely encrypts each shard. This prevents malicious farmers and third parties from reading stored data. 
 
 Another recommended module will be included to apply [erasure coding](http://searchstorage.techtarget.com/definition/erasure-coding) to each shard. This would prevent malicious farmers from successfully "ransoming the last piece" of a given shard. Erasure encoding can introduce significant overhead, so the module will come with a variety of default profiles. 
+
 
 ## Contracting
 
