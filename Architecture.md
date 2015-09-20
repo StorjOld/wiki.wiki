@@ -20,11 +20,11 @@ Storj platform would divided into 5 layers, which are ‘Messaging’, ‘Router
 
 ![](http://i.imgur.com/Vh9C4IW.png)
 
-## Communication Layer
+## Layer 0 - Communication
 
-This is the lowest layer in the Storj protocol stack. Initially IRC/DCC will be used to bootstrap the communication layer, but may be replaced at a later stage if it is not sufficient.
+This is the lowest layer in the Storj protocol stack. Initially IRC/DCC will be used to bootstrap the communication layer, but may be replaced at a later stage if it proves insufficient.
 
-Used for:
+Responsibilities:
 
  * Broadcasts (storage requests/offers)
  * Node messaging
@@ -33,12 +33,13 @@ Used for:
 
 Pros:
 
- * Well established with may libs and tools
+ * Well established (many libs, tools and well tested)
  * NAT traversal.
 
 Cons:
 
  * Requires a network of voluntary servers.
+
 
 ## File Preparation
 
