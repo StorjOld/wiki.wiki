@@ -54,11 +54,6 @@ Intelligent sharding could be achieved by various drop-in modules in the uploade
 * Specifying a simple minimum shard size (e.g. 100 MB) and grouping files together if they are smaller than that shard size.
 * Train an intelligent classifier to learn how you organize your files and predict the optimal shard size and organization. See [this](http://clgiles.ist.psu.edu/papers/AAAI-97.intelligent.file.organization.pdf) and [this](http://www.allhands.org.uk/2007/proceedings/papers/810.pdf).
 
-### Challenge Preparation
-
-Current verification algorithms require some pre-processing of the shards. The pre-processing required for verification modules “swizzle” and “merkle” are covered in more depth elsewhere.
-
-Once the preparation process is complete, you will have a collection of shards ready to upload with anticipated lifetimes for each (i.e. before you would need to modify the shard contents and/or retrieve the file and recalculate challenges).
 
 ### Optional Modules
 
