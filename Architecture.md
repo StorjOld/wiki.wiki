@@ -52,9 +52,9 @@ Cons:
 
  * Requires a network of voluntary servers.
 
-## Layer 1 - Encryption and Authentication
+## Layer 1 - Security
 
-Almost everything is encrypted in storj and the encryption layer is responsible for this. Anything that requires authentication but fails is immediately dropped.
+The security layer is responsible for encryption and authentication. Almost everything is encrypted in storj anything that requires authentication but fails is immediately dropped.
 
  * Broadcasts: Unencrypted as they need to be public by design
  * Node messaging: Asymmetrically encrypted so only the receiving party can decrypt. 
