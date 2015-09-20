@@ -13,7 +13,7 @@ Additional features such as file preparation and reputation will be implemented 
 
 Storj platform would divided into layers, such as ‘Communication’, ‘Encryption’, ‘Service Provider’, ‘Service Consumer’, ‘Payment Channel’. All layers are abstracted like [OSI reference model](http://en.wikipedia.org/wiki/OSI_model), which means these layers are interchangeable. 
 
-See https://github.com/Storj/storjnode/blob/develop/docs/stack.rst for the current stack.
+See https://github.com/Storj/storjnode/blob/develop/docs/stack.rst for the current low level stack, as it is a fast moving target.
 
 ## Definitions
 
