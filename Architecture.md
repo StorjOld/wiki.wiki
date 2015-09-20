@@ -20,6 +20,13 @@ Storj platform would divided into layers, such as ‘Communication’, ‘Encryp
 - Farmer - A node offering storage to the network.
 - Client - A node purchasing storage services from farmers.
 
+### Shards
+
+At the lowest level the storj protocol only knows of data shards addressed by there sha256 hash.
+
+A shard does not have a fixed size, instead the market will find out what the optimal shard size is for different use cases according to storage duration/latency/bandwidth etc..
+
+It is at the discretion of each client as to how data/files are collected and/or broken down into smaller shards.
 
 ## Layer 0 - Communication
 
@@ -40,15 +47,6 @@ Pros:
 Cons:
 
  * Requires a network of voluntary servers.
-
-
-## Shards
-
-At the lowest level the storj protocol only knows of data shards addressed by there sha256 hash.
-
-A shard does not have a fixed size, instead the market will find out what the optimal shard size is for different use cases according to storage duration/latency/bandwidth etc..
-
-It is at the discretion of each client as to how data/files are collected and/or broken down into smaller shards.
 
 
 ### Optional Modules
