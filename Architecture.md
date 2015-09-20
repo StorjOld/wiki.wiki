@@ -20,11 +20,25 @@ Storj platform would divided into 5 layers, which are ‘Messaging’, ‘Router
 
 ![](http://i.imgur.com/Vh9C4IW.png)
 
-## Communication and Data Transfer
+## Communication Layer
 
-Communication between nodes will be handled by Telehash, or a similar decentralized communication framework. Messages will be signed, publicly broadcast, and auditable by interested third parties.
+This is the lowest layer in the Storj protocol stack. Initially IRC/DCC will be used to bootstrap the communication layer, but may be replaced at a later stage if it is not sufficient.
 
-Instead of using BitTorrent via the `libtorrent` library, Storj will use the Swift transfer protocol `libswift` (libswift.org). LibSwift is newer than BitTorrent, but has several advantages including not requiring any metadata (e.g. no torrent files), LEDBAT, etc. Most importantly, it works at the protocol level so is ultimately much simpler than BitTorrent.
+Used for:
+
+ * Broadcasts (storage requests/offers)
+ * Node messaging
+ * Node discovery
+ * Data transfer
+
+Pros:
+
+ * Well established with may libs and tools
+ * NAT traversal.
+
+Cons:
+
+ * Requires a network of voluntary servers.
 
 ## File Preparation
 
