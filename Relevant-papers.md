@@ -39,3 +39,7 @@ Efficient broadcast messages
  * http://www-kiv.zcu.cz/~ledvina/DHT/paper3.pdf
  * http://www.iis.sinica.edu.tw/page/jise/2013/201301_11.pdf
 
+NAT
+
+ * https://www.sics.se/~amir/files/download/papers/croupier.pdf
+ * http://www.inf.u-szeged.hu/~jelasity/cikkek/p2p13.pdf
