@@ -34,4 +34,8 @@ Peer to peer Publish-Subscribe
  * http://ceur-ws.org/Vol-139/2.pdf
  * http://homepage.divms.uiowa.edu/~ghosh/triantafillou.pdf
 
+Efficient broadcast messages
+
+ * http://www-kiv.zcu.cz/~ledvina/DHT/paper3.pdf
+ * http://www.iis.sinica.edu.tw/page/jise/2013/201301_11.pdf
 
