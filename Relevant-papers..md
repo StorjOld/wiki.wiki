@@ -1,0 +1,37 @@
+Note that this is an initial list more then we need, as will as missing and I will remove or write a short comment about there relevance as I reed them.  
+
+DHT
+
+ * Kademlia https://pdos.csail.mit.edu/~petar/papers/maymounkov-kademlia-lncs.pdf
+ * Secure Kademlia http://www.tm.uka.de/doc/SKademlia_2007.pdf
+
+Common problems with DHTs:
+
+* Non-Transitive Connectivity in DHTs: http://www.coralcdn.org/docs/ntr-worlds05.pdf
+* Security Considerations for Peer-to-Peer Distributed Hash Tables:  https://web.eecs.umich.edu/~zmao/eecs589/papers/p2pSec.pdf
+* Real-World Sybil Attacks in BitTorrent Mainline DHT:  https://www.cl.cam.ac.uk/~lw525/publications/security.pdf
+
+Getting a DHTs to scale:
+
+* Sloppy Hashing and Self-Organizing Clusters: https://www.coralcdn.org/docs/coral-iptps03.pdf
+* Beehive: O(1) Lookup Performance for Power-Law Query Distributions in Peer-to-Peer Overlays: https://lieanu.github.io/papers/ds/beehive.pdf
+* Shark: Scaling File Servers via Cooperative Caching: https://www.cs.princeton.edu/~mfreed/docs/shark-nsdi05.pdf
+
+Operational experiences on maintaining long-lasting DHTs:
+
+* Fixing the Embarrassing Slowness of OpenDHT on PlanetLab:  http://www.srhea.net/papers/opendht-worlds05.pdf
+* Experiences with CoralCDN: A Five-Year Operational View:  http://www.coralcdn.org/docs/coral-nsdi10.pdf
+
+Decentralized privacy (not really DHTs, but still relevant I think):
+
+* Herbivore: A Scalable and Efficient Protocol for Anonymous Communication:  https://www.cs.cornell.edu/people/egs/herbivore/herbivore.pdf
+* Eluding Carnivores: File Sharing with Strong Anonymity:  https://www.cs.cornell.edu/people/egs/papers/herbivore-esigops.pdf
+
+Peer to peer Publish-Subscribe
+
+ * https://homes.cs.washington.edu/~arvind/papers/pubsub.pdf
+ * http://gossple2.irisa.fr/~akermarr/Rebecca.pdf
+ * http://ceur-ws.org/Vol-139/2.pdf
+ * http://homepage.divms.uiowa.edu/~ghosh/triantafillou.pdf
+
+
