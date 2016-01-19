@@ -39,7 +39,7 @@ Efficient broadcast messages
 
  * http://www-kiv.zcu.cz/~ledvina/DHT/paper3.pdf
  * http://www.iis.sinica.edu.tw/page/jise/2013/201301_11.pdf
- * [Komondor](http://www.hiradastechnika.hu/data/upload/file/2009/2009%20I/Pages_from_HT0901a_2.pdf)
+ * [**Komondor**](http://www.hiradastechnika.hu/data/upload/file/2009/2009%20I/Pages_from_HT0901a_2.pdf)
 
 NAT
 
