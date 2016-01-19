@@ -33,7 +33,7 @@ Peer to peer Publish-Subscribe
  * http://gossple2.irisa.fr/~akermarr/Rebecca.pdf
  * http://ceur-ws.org/Vol-139/2.pdf
  * http://homepage.divms.uiowa.edu/~ghosh/triantafillou.pdf
- * [Distributed Semantic Algorithm for Power Constrained Publish/Subscribe Routing](https://www.researchgate.net/profile/Carlos_Pomalaza-Raez/publication/224216431_Distributed_semantic_algorithm_for_power_constrained_publishsubscribe_routing/links/0046352110cdfa5601000000.pdf)
+ * [Distributed Semantic Algorithm for Power Constrained Publish/Subscribe Routing](https://byrd.io/#72baa8e08a5bea23d79e43525afa5fa6a668bf553fb3d043a23d260b86f0d260)
 
 Efficient broadcast messages
 
