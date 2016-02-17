@@ -29,6 +29,7 @@ Decentralized privacy (not really DHTs, but still relevant I think):
 
 Peer to peer Publish-Subscribe
 
+ * [Scribe](http://research.microsoft.com/en-us/um/people/antr/PAST/scribe.pdf)
  * [Content-Based Publish/Subscribe Systems with DHT - University of Toronto](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.5.3305&rep=rep1&type=pdf)
  * https://homes.cs.washington.edu/~arvind/papers/pubsub.pdf
  * http://gossple2.irisa.fr/~akermarr/Rebecca.pdf
