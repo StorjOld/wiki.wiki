@@ -32,8 +32,8 @@ Peer to peer Publish-Subscribe
  * [Scribe](http://research.microsoft.com/en-us/um/people/antr/PAST/scribe.pdf)
  * [Content-Based Publish/Subscribe Systems with DHT - University of Toronto](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.5.3305&rep=rep1&type=pdf)
  * [Combining Flexibility and Scalability in a Peer-to-Peer
-Publish/Subscribe System](https://homes.cs.washington.edu/~arvind/papers/pubsub.pdf)
- * [P2P Content-Based Publish/Subscribe](http://gossple2.irisa.fr/~akermarr/Rebecca.pdf)
+Publish/Subscribe System - Princeton/Yale](https://homes.cs.washington.edu/~arvind/papers/pubsub.pdf)
+ * [P2P Content-Based Publish/Subscribe - Darmstadt](http://gossple2.irisa.fr/~akermarr/Rebecca.pdf)
  * [Small-Scale Peer-to-Peer Publish/Subscribe](http://ceur-ws.org/Vol-139/2.pdf)
  * [Content-based Publish-Subscribe Over Structured P2P Networks](http://homepage.divms.uiowa.edu/~ghosh/triantafillou.pdf)
  * [Distributed Semantic Algorithm for Power Constrained Publish/Subscribe Routing](https://byrd.io/#72baa8e08a5bea23d79e43525afa5fa6a668bf553fb3d043a23d260b86f0d260)
